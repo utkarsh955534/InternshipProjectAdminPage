@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TuteDude Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-yellow-100 shadow-md fixed w-full top-0 left-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <!-- Logo -->
+        <div class="text-2xl font-bold text-purple-500">Code-Pulse</div>
+
+        <!-- Links -->
+        <ul class="hidden md:flex space-x-8 text-gray-700 font-medium">
+          <li><a href="#" class="hover:text-purple-500">Home</a></li>
+          <li><a href="#" class="hover:text-purple-500">Courses</a></li>
+          <li><a href="#" class="hover:text-purple-500">Internships</a></li>
+          <li><a href="#" class="hover:text-purple-500">About</a></li>
+          <li><a href="contact.htm" class="hover:text-purple-500">Contact</a></li>
+        </ul>
+
+        <!-- Buttons -->
+        <div class="hidden md:flex space-x-4">
+          <button
+            onclick="openLogin()"
+            class="px-4 py-2 border border-purple-500 text-purple-500 rounded-lg hover:bg-blue-50"
+          >
+            Login
+          </button>
+          <button
+            onclick="openSignup()"
+            class="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:bg-blue-700"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden text-3xl text-gray-700">
+          &#9776;
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+        <ul class="flex flex-col p-4 space-y-4 text-gray-700 font-medium">
+          <li><a href="#" class="hover:text-purple-500">Home</a></li>
+          <li><a href="#" class="hover:text-purple-500">Courses</a></li>
+          <li><a href="#" class="hover:text-purple-500">Internships</a></li>
+          <li><a href="#" class="hover:text-purple-500">About</a></li>
+          <li><a href="#" class="hover:text-purple-500">Contact</a></li>
+          <li>
+            <button
+              onclick="openLogin()"
+              class="w-full px-4 py-2 border border-purple-500 text-purple-500 rounded-lg hover:bg-blue-50"
+            >
+              Login
+            </button>
+          </li>
+          <li>
+            <button
+              onclick="openSignup()"
+              class="w-full px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:bg-blue-700"
+            >
+              Sign Up
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="pt-24 max-w-7xl mx-auto p-6">
+      <h1 class="text-4xl font-bold text-gray-800">Welcome to Code-Pulse</h1>
+      <p class="mt-4 text-gray-600">Your internship learning platform.</p>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+
+    <!-- Signup Modal -->
+    <div
+      id="signupModal"
+      class="hidden fixed inset-0 flex items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-2xl p-6 w-96 shadow-lg relative">
+        <!-- Close Btn -->
+        <button
+          onclick="closeModal()"
+          class="absolute top-3 right-3 text-red-500 text-xl"
+        >
+          ✖
+        </button>
+
+        <!-- Logo -->
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-bold text-purple-600">Sign Up</h2>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-4">
+          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+            <span class="text-purple-500 mr-2">👤</span>
+            <input type="text" placeholder="Full Name" class="w-full outline-none text-purple-600" required />
+          </div>
+
+          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+            <span class="text-purple-500 mr-2">📧</span>
+            <input type="email" placeholder="Email" class="w-full outline-none text-purple-600" required />
+          </div>
+
+          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+            <span class="text-purple-500 mr-2">🔑</span>
+            <input type="password" placeholder="Password (min 6 letters)" minlength="6" class="w-full outline-none text-purple-600" required />
+          </div>
+
+          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+            <span class="text-purple-500 mr-2">📱</span>
+            <input type="tel" placeholder="Phone Number" class="w-full outline-none text-purple-600" required />
+          </div>
+          <button
+            type="button"
+            class="w-full py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:bg-purple-700"
+          >
+            Sign Up
+          </button>
+        </form>
+
+        <!-- Switch -->
+        <p class="mt-4 text-center text-gray-600">
+          Already have an account?
+          <a
+            href="#"
+            onclick="switchToLogin()"
+            class="text-purple-600 font-semibold"
+            >Login</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div
+      id="loginModal"
+      class="hidden fixed inset-0 flex items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-2xl p-6 w-96 shadow-lg relative">
+        <!-- Close Btn -->
+        <button
+          onclick="closeModal()"
+          class="absolute top-3 right-3 text-red-500 text-xl "
+        >
+          ✖
+        </button>
+
+        <!-- Logo -->
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-bold text-purple-500">Login</h2>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-4">
+          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+            <span class="text-purple-500 mr-2">📧</span>
+            <input type="email" placeholder="Email" class="w-full outline-none text-purple-600" required />
+          </div>
+           <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+            <span class="text-purple-500 mr-2">🔑</span>
+            <input type="password" placeholder="Password (min 6 letters)" minlength="6" class="w-full outline-none text-purple-600" required />
+          </div>
+          <button
+            type="button"
+            class="w-full py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:bg-blue-700"
+          >
+            Login
+          </button>
+        </form>
+
+        <!-- Switch -->
+        <p class="mt-4 text-center text-gray-600">
+          Don’t have an account?
+          <a
+            href="#"
+            onclick="switchToSignup()"
+            class="text-purple-500 font-semibold"
+            >Sign Up</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuBtn = document.getElementById("menuBtn");
+      const overlay = document.getElementById("overlay");
+      const signupModal = document.getElementById("signupModal");
+      const loginModal = document.getElementById("loginModal");
+
+      // Toggle mobile menu
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Open modals
+      function openSignup() {
+        overlay.classList.remove("hidden");
+        signupModal.classList.remove("hidden");
+      }
+      function openLogin() {
+        overlay.classList.remove("hidden");
+        loginModal.classList.remove("hidden");
+      }
+
+      // Close modal
+      function closeModal() {
+        overlay.classList.add("hidden");
+        signupModal.classList.add("hidden");
+        loginModal.classList.add("hidden");
+      }
+
+      // Switch forms
+      function switchToLogin() {
+        signupModal.classList.add("hidden");
+        loginModal.classList.remove("hidden");
+      }
+      function switchToSignup() {
+        loginModal.classList.add("hidden");
+        signupModal.classList.remove("hidden");
+      }
+
+      // Close on overlay click
+      overlay.addEventListener("click", closeModal);
+    </script>
+  </body>
+</html>
