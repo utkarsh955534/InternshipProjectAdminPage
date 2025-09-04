@@ -10,17 +10,26 @@
   <body class="bg-gray-50">
     <!-- Navbar -->
     <nav class="bg-yellow-100 shadow-md fixed w-full top-0 left-0 z-50">
-      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
         <!-- Logo -->
-        <div class="text-2xl font-bold text-purple-500">Code-Pulse</div>
+        <div class="text-2xl font-bold text-purple-700">Code-Pulse</div>
 
         <!-- Links -->
         <ul class="hidden md:flex space-x-8 text-gray-700 font-medium">
           <li><a href="#" class="hover:text-purple-500">Home</a></li>
-          <li><a href="#" class="hover:text-purple-500">Courses</a></li>
-          <li><a href="#" class="hover:text-purple-500">Internships</a></li>
+          <li><a href="#Internships" class="hover:text-purple-500">Internships</a></li>
           <li><a href="#" class="hover:text-purple-500">About</a></li>
-          <li><a href="contact.htm" class="hover:text-purple-500">Contact</a></li>
+          <li>
+            <button
+              onclick="openContact()"
+              id="contactBtn"
+              class="hover:text-blue-600"
+            >
+              Contact
+            </button>
+          </li>
         </ul>
 
         <!-- Buttons -->
@@ -52,7 +61,15 @@
           <li><a href="#" class="hover:text-purple-500">Courses</a></li>
           <li><a href="#" class="hover:text-purple-500">Internships</a></li>
           <li><a href="#" class="hover:text-purple-500">About</a></li>
-          <li><a href="#" class="hover:text-purple-500">Contact</a></li>
+          <li>
+            <button
+              onclick="openContact()"
+              id="contactBtnMobile"
+              class="hover:text-blue-600"
+            >
+              Contact
+            </button>
+          </li>
           <li>
             <button
               onclick="openLogin()"
@@ -74,13 +91,276 @@
     </nav>
 
     <!-- Content -->
-    <div class="pt-24 max-w-7xl mx-auto p-6">
-      <h1 class="text-4xl font-bold text-gray-800">Welcome to Code-Pulse</h1>
-      <p class="mt-4 text-gray-600">Your internship learning platform.</p>
+    <div
+      class="pt-24 max-w-7xl mx-auto p-6 flex flex-col md:flex-row items-center gap-8"
+    >
+      <!-- Text Section -->
+      <div class="md:w-1/2 text-center md:text-left">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 leading-snug">
+          <span class="text-purple-700">Level Up</span> your career with expert
+          mentorship & internships.
+        </h1>
+        <!-- <p class="mt-4 text-gray-600">Your internship learning platform.</p> -->
+      </div>
+
+      <!-- Image Section -->
+      <div class="md:w-1/2 flex justify-center">
+        <img
+          src="OIP.jpg"
+          class="h-64 md:h-96 rounded-lg shadow-lg object-cover"
+          alt="Career Growth"
+        />
+      </div>
+    </div>
+
+    <!-- Other contents -->
+
+    <div id="Internships" class="flex flex-col items-center text-center my-10 px-4">
+      <h1 class="text-2xl md:text-3xl font-bold text-purple-800 mb-3">
+        Here's Our Internship Programs
+      </h1>
+      <p class="text-gray-600 max-w-2xl">
+        Explore a wide range of Internship programs!
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div id="Internship"
+      class="cards grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6"
+    >
+      <!-- Card -->
+      <div
+        class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 mx-auto flex flex-col items-center justify-between p-3"
+      >
+        <!-- Logo -->
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/226/226777.png"
+          alt="Java Logo"
+          class="h-12 w-12"
+        />
+
+        <!-- Content -->
+        <h2 class="text-lg font-bold text-purple-800 text-center">
+          Java Internship
+        </h2>
+        <p class="text-xs text-gray-600 text-center">
+          Learn Java, OOPs & Projects with experts.
+        </p>
+
+        <button
+          class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition"
+        >
+          Apply
+        </button>
+      </div>
+
+      <!-- Duplicate more cards -->
+      <div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png" alt="Frontend Logo" class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">Frontend Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn HTML, CSS, JS & React with live projects.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+      <!-- aur bhi cards add kar sakte ho isi pattern me -->
+
+
+      <div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/5968/5968322.png" alt="Backend Logo" class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">Backend Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Master Node.js, Express, Databases & APIs.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+
+      <div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/919/919830.png" alt="Fullstack Logo" class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">Full Stack Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn Frontend + Backend & build real apps.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+
+
+      <div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" alt="MERN Logo" class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">MERN Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Master MongoDB, Express, React & Node.js.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Java Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png" alt="Java Logo" class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">Java Full Stack</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn Java, Spring Boot & Angular/React.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- ML Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/1087/1087815.png" alt="Machine Learning Logo" class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">Machine Learning</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn ML, Python, Data Science & AI models.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Data Analytics Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/4149/4149647.png" 
+       alt="Data Analytics Logo" 
+       class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">Data Analytics</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Master Excel, SQL, Power BI & Data Visualization.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- AI Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/4712/4712100.png" 
+       alt="AI Logo" 
+       class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-purple-800 text-center">AI Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn AI, Neural Networks & Deep Learning projects.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-600 text-white text-xs rounded-md hover:bg-purple-700 transition">
+    Apply
+  </button>
+</div>
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Android Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/226/226770.png" 
+       alt="Android Logo" 
+       class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-green-700 text-center">Android Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Build Android apps with Java, Kotlin & modern tools.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-green-600 text-white text-xs rounded-md hover:bg-green-700 transition">
+    Apply
+  </button>
+</div>
+
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- iOS Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/100/100891.png" 
+       alt="iOS Logo" 
+       class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-gray-800 text-center">iOS Internship</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn Swift, Xcode & build iOS mobile apps.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-gray-800 text-white text-xs rounded-md hover:bg-black transition">
+    Apply
+  </button>
+</div>
+
+
+<div class="w-[200px] h-[200px] bg-white rounded-xl shadow-md hover:shadow-lg transition-transform duration-300 hover:scale-105 mx-auto flex flex-col items-center justify-between p-3">
+  <!-- Cyber Security Logo -->
+  <img src="https://cdn-icons-png.flaticon.com/512/2889/2889676.png" 
+       alt="Cyber Security Logo" 
+       class="h-12 w-12" />
+  
+  <!-- Content -->
+  <h2 class="text-lg font-bold text-gray-800 text-center">Cyber Security</h2>
+  <p class="text-xs text-gray-600 text-center">
+    Learn ethical hacking, security tools & protect systems.
+  </p>
+
+  <button class="mt-1 px-3 py-1 bg-purple-700 text-white text-xs rounded-md hover:bg-purple-800 transition">
+    Apply
+  </button>
+</div>
+
+
+
+
+
+
     </div>
 
     <!-- Overlay -->
-    <div id="overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+    <div
+      id="overlay"
+      class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"
+    ></div>
 
     <!-- Signup Modal -->
     <div
@@ -103,24 +383,53 @@
 
         <!-- Form -->
         <form class="space-y-4">
-          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+          <div
+            class="flex items-center border rounded-lg px-3 py-2 border-purple-400"
+          >
             <span class="text-purple-500 mr-2">👤</span>
-            <input type="text" placeholder="Full Name" class="w-full outline-none text-purple-600" required />
+            <input
+              type="text"
+              placeholder="Full Name"
+              class="w-full outline-none text-purple-600"
+              required
+            />
           </div>
 
-          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+          <div
+            class="flex items-center border rounded-lg px-3 py-2 border-purple-400"
+          >
             <span class="text-purple-500 mr-2">📧</span>
-            <input type="email" placeholder="Email" class="w-full outline-none text-purple-600" required />
+            <input
+              type="email"
+              placeholder="Email"
+              class="w-full outline-none text-purple-600"
+              required
+            />
           </div>
 
-          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+          <div
+            class="flex items-center border rounded-lg px-3 py-2 border-purple-400"
+          >
             <span class="text-purple-500 mr-2">🔑</span>
-            <input type="password" placeholder="Password (min 6 letters)" minlength="6" class="w-full outline-none text-purple-600" required />
+            <input
+              type="password"
+              placeholder="Password (min 6 letters)"
+              minlength="6"
+              class="w-full outline-none text-purple-600"
+              required
+            />
           </div>
 
-          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+          <div
+            class="flex items-center border rounded-lg px-3 py-2 border-purple-400"
+          >
             <span class="text-purple-500 mr-2">📱</span>
-            <input type="tel" placeholder="Phone Number" class="w-full outline-none text-purple-600" required />
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              class="w-full outline-none text-purple-600"
+              required
+            />
           </div>
           <button
             type="button"
@@ -152,7 +461,7 @@
         <!-- Close Btn -->
         <button
           onclick="closeModal()"
-          class="absolute top-3 right-3 text-red-500 text-xl "
+          class="absolute top-3 right-3 text-red-500 text-xl"
         >
           ✖
         </button>
@@ -164,13 +473,28 @@
 
         <!-- Form -->
         <form class="space-y-4">
-          <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+          <div
+            class="flex items-center border rounded-lg px-3 py-2 border-purple-400"
+          >
             <span class="text-purple-500 mr-2">📧</span>
-            <input type="email" placeholder="Email" class="w-full outline-none text-purple-600" required />
+            <input
+              type="email"
+              placeholder="Email"
+              class="w-full outline-none text-purple-600"
+              required
+            />
           </div>
-           <div class="flex items-center border rounded-lg px-3 py-2 border-purple-400">
+          <div
+            class="flex items-center border rounded-lg px-3 py-2 border-purple-400"
+          >
             <span class="text-purple-500 mr-2">🔑</span>
-            <input type="password" placeholder="Password (min 6 letters)" minlength="6" class="w-full outline-none text-purple-600" required />
+            <input
+              type="password"
+              placeholder="Password (min 6 letters)"
+              minlength="6"
+              class="w-full outline-none text-purple-600"
+              required
+            />
           </div>
           <button
             type="button"
@@ -193,6 +517,113 @@
       </div>
     </div>
 
+    <!-- Contact Modal -->
+    <div
+      id="contactModal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center"
+    >
+      <div class="bg-white p-8 rounded-2xl shadow-lg w-[500px] relative">
+        <button
+          class="absolute top-3 right-3 text-gray-500"
+          onclick="closeModal()"
+        >
+          ✖
+        </button>
+        <h2 class="text-2xl font-bold mb-6 text-purple-600 text-center">
+          Contact Us
+        </h2>
+        <p class="text-center text-gray-600 mb-6">
+          Have questions? Fill out the form below.
+        </p>
+        <form class="space-y-4">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full p-3 border rounded-lg"
+            required
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="w-full p-3 border rounded-lg"
+            required
+          />
+          <textarea
+            placeholder="Write your message..."
+            rows="4"
+            class="w-full p-3 border rounded-lg"
+            required
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:bg-purple-700"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- footer -->
+     <!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 pt-12 pb-6">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+
+    <!-- Logo + About -->
+    <div>
+      <h2 class="text-2xl font-bold text-purple-500 mb-3">InternshipHub</h2>
+      <p class="text-sm text-gray-400">
+        Level up your career with expert mentorship, real projects, and exciting internships.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-3">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#home" class="hover:text-purple-400">Home</a></li>
+        <li><a href="#internships" class="hover:text-purple-400">Internships</a></li>
+        <li><a href="#contact" class="hover:text-purple-400">Contact</a></li>
+        <li><a href="#" class="hover:text-purple-400">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources -->
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-3">Resources</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-purple-400">Blog</a></li>
+        <li><a href="#" class="hover:text-purple-400">FAQ</a></li>
+        <li><a href="#" class="hover:text-purple-400">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-purple-400">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-3">Contact Us</h3>
+      <p class="text-sm">📍 New Delhi, India</p>
+      <p class="text-sm">📧 support@internshiphub.com</p>
+      <p class="text-sm">📞 +91 98765 43210</p>
+
+      <!-- Social Icons -->
+      <div class="flex space-x-4 mt-4">
+        <a href="#" class="hover:text-purple-400">🌐</a>
+        <a href="#" class="hover:text-purple-400">🐦</a>
+        <a href="#" class="hover:text-purple-400">📘</a>
+        <a href="#" class="hover:text-purple-400">📸</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="mt-10 border-t border-gray-700 pt-4 text-center text-sm text-gray-400">
+    © 2025 InternshipHub. All rights reserved.
+  </div>
+</footer>
+
+
     <!-- JS -->
     <script>
       const mobileMenu = document.getElementById("mobileMenu");
@@ -200,6 +631,7 @@
       const overlay = document.getElementById("overlay");
       const signupModal = document.getElementById("signupModal");
       const loginModal = document.getElementById("loginModal");
+      const contactModal = document.getElementById("contactModal");
 
       // Toggle mobile menu
       menuBtn.addEventListener("click", () => {
@@ -215,12 +647,17 @@
         overlay.classList.remove("hidden");
         loginModal.classList.remove("hidden");
       }
+      function openContact() {
+        overlay.classList.remove("hidden");
+        contactModal.classList.remove("hidden");
+      }
 
       // Close modal
       function closeModal() {
         overlay.classList.add("hidden");
         signupModal.classList.add("hidden");
         loginModal.classList.add("hidden");
+        contactModal.classList.add("hidden");
       }
 
       // Switch forms
